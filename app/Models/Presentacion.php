@@ -55,7 +55,7 @@ class Presentacion extends Modelo
         $query->execute();
         return $query;
     }
-    function listardetapresxproducto($idart,$codt)
+    function listardetapresxproducto($idart, $codt)
     {
         $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']);
         $sql = "SELECT e.*,p.pres_desc
@@ -72,20 +72,38 @@ class Presentacion extends Modelo
         $data = $query->fetchAll(PDO::FETCH_ASSOC);
         return $data;
     }
-    function registrardetapresent($idpres, $idart, $prec, $cant, $costo, $ganancia, $gananciacorp, $preciocorp, $cmbalmacen)
+    function registrardetapresent($idpres, $idart, $prec, $cant, $costo, $ganancia, $gananciacorp, $preciocorp, $cmbalmacen, $txtcodigobarraspresentacion)
     {
         $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']);
         try {
-            if ($proyecto != 'xsys5') {
-                $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg) 
-                VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia)";
-            } else {
-                $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_mcor,epta_pcor) 
-                VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $gananciacorp . "," . $preciocorp . ")";
-            }
-            if ($proyecto == 'xsysg') {
-                $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_codt) 
-                VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $cmbalmacen . ")";
+            // if ($proyecto != 'xsys5') {
+            //     $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg) 
+            //     VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia)";
+            // } else {
+            //     $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_mcor,epta_pcor) 
+            //     VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $gananciacorp . "," . $preciocorp . ")";
+            // }
+            // if ($proyecto == 'xsysg') {
+            //     $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_codt) 
+            //     VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $cmbalmacen . ")";
+            // }
+            switch ($proyecto) {
+                case 'xsys5':
+                    $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_mcor,epta_pcor) 
+                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $gananciacorp . "," . $preciocorp . ")";
+                    break;
+                case 'xsysg':
+                    $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_codt) 
+                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $cmbalmacen . ")";
+                    break;
+                case 'xsys3':
+                    $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_coda) 
+                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $txtcodigobarraspresentacion . ")";
+                    break;
+                default:
+                    $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg) 
+                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia)";
+                    break;
             }
             $exec = $this->prepare($sql);
             $exec->execute([

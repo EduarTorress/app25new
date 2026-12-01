@@ -103,7 +103,8 @@ echo $login->render();
                         <input type="date" class="form-control form-control-sm" value="<?php echo empty($datosclientev['fechvV']) ?  date("Y-m-d") :  $datosclientev['fechvV'] ?>" style="width:140px;" id="txtfechav" name="txtfechav">
                     </div>
                 </div>
-                <div class="col-sm-3" style="<?php echo ($_SESSION['config']['multiigv'] == 'S' ? '' : 'display:none') ?>">
+                <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+                <div class="col-sm-3" style="<?php echo ($multiigv == 'S' ? '' : 'display:none') ?>">
                     <?php
                     $optigv = isset($datosclientev['optigv']) ? $datosclientev['optigv'] : '';
                     $igv = new IGVComponent($optigv);
@@ -212,7 +213,8 @@ $this->startSection('javascript');
             <?php if ($_SESSION['opigv'] == 'N') : ?>
                 $(".igv").attr('disabled', true);
             <?php endif; ?>
-            <?php if ($_SESSION['config']['facturardolares'] == 'N') : ?>
+            <?php $facturardolares = (empty($_SESSION['config']['facturardolares']) ? 'N' : $_SESSION['config']['facturardolares']); ?>
+            <?php if ($facturardolares  == 'N') : ?>
                 $(".cmbmoneda option[value='D']").remove();
             <?php endif; ?>
             <?php if ($idventa <> 0) : ?>

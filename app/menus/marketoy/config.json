@@ -1,9 +1,7 @@
 [
    {
       "validarstock": "S",
-      "facturardolares": "N",
       "allcamposproductos": "N",
-      "multiigv": "N",
       "codigobarras": "S",
       "usuarioxalmacen": "S",
       "proyecto": "xsysg"

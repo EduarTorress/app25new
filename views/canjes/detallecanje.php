@@ -112,7 +112,8 @@
         $(".valorpreciomenor").css("display", "none");
         $("td").removeClass("dtr-control")
         $(".id").css("display", "none");
-        <?php if ($_SESSION['config']['multiigv'] != 'S') : ?>
+        <?php $multiigv = (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+        <?php if ($multiigv != 'S') : ?>
             $(".preciosgv").css("display", "none");
         <?php endif; ?>
     });
@@ -215,7 +216,7 @@
         var subt = parseFloat(cant) * parseFloat(prec);
         var campo = _tr.find("td").eq(6);
         if (isNaN(subt)) {
-            toastr.info("Dígite un número correcto",'Mensaje del Sistema')
+            toastr.info("Dígite un número correcto", 'Mensaje del Sistema')
         } else {
             campo.html(subt.toFixed(2));
             var total_col1 = 0;

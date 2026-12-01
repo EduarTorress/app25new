@@ -53,7 +53,7 @@
 </table><br>
 <div class="col-lg-12">
     <div class="card card-primary card-outline" style="width:auto;">
-         <div class="row">
+        <div class="row">
             <div class="col-sm-3">
                 <div class="input-group mb-3">
                     <label class="form-control form-control-sm" for="">Detalle de Pago:</label>
@@ -140,7 +140,8 @@
     //     }]
     // });
     $(".coda").css("display", "none");
-    <?php if ($_SESSION['config']['multiigv'] == 'N') : ?>
+    <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+    <?php if ($multiigv == 'N') : ?>
         $(".preciosgv").css("display", "none");
     <?php endif; ?>
 </script>

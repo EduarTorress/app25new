@@ -1,8 +1,6 @@
 [
    {
-      "facturardolares": "N",
       "allcamposproductos": "N",
-      "multiigv": "N",
       "controlinterno": "S",
       "validarcreditoxcliente": "S",
       "cargoxvtacredito": "S"

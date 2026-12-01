@@ -103,7 +103,8 @@
         $(".presseleccionada").css("display", "none");
         $(".cantequi").css("display", "none");
         $(".costo").css("display", "none");
-        <?php if ($_SESSION['config']['multiigv'] != 'S') : ?>
+        <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+        <?php if ($multiigv != 'S') : ?>
             $(".preciosgv").css("display", "none");
         <?php endif; ?>
     });

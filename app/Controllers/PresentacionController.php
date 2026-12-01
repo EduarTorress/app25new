@@ -36,7 +36,8 @@ class PresentacionController extends Controller
         $gananciacorp = $request->get('txtgananciaprescorp');
         $preciocorp = $request->get('txtprecioprescorp');
         $cmbalmacen = $request->get('cmbalmacen');
-        $rpta = $this->pres->registrardetapresent($idpres, $idart, $prec, $cant, $costo, $ganancia, $gananciacorp, $preciocorp, $cmbalmacen);
+        $txtcodigobarraspresentacion = $request->get('txtcodigobarraspresentacion');
+        $rpta = $this->pres->registrardetapresent($idpres, $idart, $prec, $cant, $costo, $ganancia, $gananciacorp, $preciocorp, $cmbalmacen,$txtcodigobarraspresentacion);
         return response()->json(['message' => $rpta['mensaje']], 200);
     }
     function eliminardetapres(Request $request)

@@ -1,11 +1,9 @@
 [
    {
-      "facturardolares": "N",
-      "allcamposproductos": "S",
-      "multiigv": "N",
       "codigobarras": "S",
       "usuarioxalmacen": "S",
       "productoxsucu": "S",
-      "precioeditable":"S"
+      "precioeditable": "S",
+      "proyecto": "xsys3"
    }
 ]

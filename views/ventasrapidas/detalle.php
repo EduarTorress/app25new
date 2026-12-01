@@ -240,7 +240,8 @@
         $(".codigo").css("display", "none");
         $(".indice").css("display", "none");
         $(".tigv").css("display", "none");
-        <?php if ($_SESSION['config']['multiigv'] != 'S') : ?>
+          <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+        <?php if ($multiigv != 'S') : ?>
             $(".valorunitario").css("display", "none");
         <?php endif; ?>
         validarvaloresporgrupo();

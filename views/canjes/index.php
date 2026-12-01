@@ -87,7 +87,8 @@ echo $impr->render();
                     echo $vendedor->render();
                     ?>
                 </div>
-                <div class="col-sm-3" style="<?php echo ($_SESSION['config']['multiigv'] == 'S' ? '' : 'display:none') ?>">
+                <?php $multiigv = (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+                <div class="col-sm-3" style="<?php echo ($multiigv == 'S' ? '' : 'display:none') ?>">
                     <?php
                     $igv = new IGVComponent('');
                     echo $igv->render();

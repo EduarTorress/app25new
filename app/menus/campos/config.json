@@ -1,9 +1,7 @@
 [
    {
       "validarstock": "S",
-      "facturardolares": "N",
       "allcamposproductos": "N",
-      "multiigv": "N",
       "tipobotica": "S",
       "precioeditable": "S",
       "ventasexon":"S"

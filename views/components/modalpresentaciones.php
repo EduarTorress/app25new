@@ -8,7 +8,7 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-              <?php $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']) ?>
+            <?php $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']) ?>
             <div class="modal-body" id="">
                 <div class="row">
                     <div class="form-group col-md-4">
@@ -46,6 +46,12 @@
                     <div class="form-group col-md-2">
                         <label for="">Prec. Corp:</label>
                         <input type="text" onkeypress="return isNumber(event);" onkeyup="calculargananciacorpxpreciocorp()" value="0" onclick="this.select();" class="form-control form-control-sm" id="txtprecioprescorp" value="">
+                    </div>
+                </div>
+                <div class="row" <?php echo ($proyecto != 'xsys3' ? 'style="display:none;"' : ' ') ?>>
+                    <div class="form-group col-md-6">
+                        <label for="">Codigo Barras:</label>
+                        <input type="text" onkeypress="return isNumber(event);" value="" onclick="this.select();" class="form-control form-control-sm" id="txtcodigobarraspresentacion" value="">
                     </div>
                 </div>
             </div>
@@ -178,6 +184,7 @@
         data.append("idpres", pres[0]);
         data.append("cant", pres[1]);
         data.append("cmbalmacen", $("#cmbAlmacen").val());
+        data.append("txtcodigobarraspresentacion", $("#txtcodigobarraspresentacion").val());
         axios.post("/presentaciondetalle/registrar", data)
             .then(function(respuesta) {
                 toastr.success(respuesta.data.message, 'Mensaje del Sistema');
@@ -197,7 +204,6 @@
     }
 
     //UNIDADES DE MEDIDA (PRESENTACIONES)
-
     $('.bs-searchbox input[type="search"]').keyup(function(event) {
         if (event.keyCode === 13) {
             axios.get('/admin/unidadesmedida/create')

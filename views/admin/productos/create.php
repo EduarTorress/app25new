@@ -4,6 +4,7 @@
             <h4 class="modal-title"><?php echo $titulo; ?></h4>
         </div>
         <div class="modal-body">
+            <?php $allcamposproductos = (empty($_SESSION['config']['allcamposproductos']) ? 'S' : $_SESSION['config']['allcamposproductos']);  ?>
             <div class="form-row">
                 <div class="form-group col-4">
                     <?php
@@ -26,7 +27,6 @@
                     echo $unid->render();
                     ?>
                 </div>
-                <!-- <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> -->
                 <div class="form-group col-2">
                     <?php
                     $ctipp = isset($datosProducto['tipop']) ? $datosProducto['tipop'] : '';
@@ -61,26 +61,26 @@
                     <?php $txtvalordolar = (empty($datosProducto['prod_dola']) ? session()->get('gene_dola') : $datosProducto['prod_dola']); ?>
                     <input type="text" readonly onkeyup="convertirvalordolar()" ondblclick="$(this).removeAttr('readonly')" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="prod_dola" value="<?php echo $txtvalordolar ?>">
                 </div>
-                <div class="form-group col-3" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-3" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?>>
                     <label for="" class="">Stock Mínimo:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm" id="txtStockMin" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_smin']) ?>">
                 </div>
-                <div class="form-group col-3" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-3" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?>>
                     <label for="">Stock Máximo:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm" id="txtStockMax" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_smax']) ?>">
                 </div>
-                <div class="form-group <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'col-4' : 'col-3') ?>">
+                <div class="form-group <?php echo (($allcamposproductos == 'N') ? 'col-4' : 'col-3') ?>">
                     <label for="">Costo sin IGV:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtcostosig" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['costosigv']) ?>" required>
                 </div>
-                <div class="form-group <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'col-4' : 'col-3') ?>">
+                <div class="form-group <?php echo (($allcamposproductos == 'N') ? 'col-4' : 'col-3') ?>">
                     <label for="">Costo con IGV:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()"
                         class="form-control form-control-sm inputright" id="txtcostocig"
                         value="<?php echo (empty($datosProducto) ? '' : ($datosProducto['tmon'] == 'S' ? $datosProducto['costocigv'] : round(($datosProducto['costocigv']), 3))) ?>"
                         required>
                 </div>
-                <div class="form-group col-3" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-3" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?>>
                     <label for="">Costo Transp:</label>
                     <?php $flete = (empty($datosProducto) ? '' : $datosProducto['flete']); ?>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtcostot" value="<?php echo $flete; ?>">
@@ -92,19 +92,20 @@
                         value="<?php echo (empty($datosProducto) ? '' : ($datosProducto['tmon'] == 'S' ? $datosProducto['costocigv'] : round(($datosProducto['costocigv'] * $txtvalordolar) + $flete, 3))) ?>"
                         required>
                 </div>
-                <div class="form-group col-3" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-3" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?>>
                     <label for="" class="">Moneda:</label>
                     <div>
                         <?php $cmon = isset($datosProducto['tmon']) ? $datosProducto['tmon'] : ''; ?>
                         <select onchange="convertprectodolar()" class="form-control form-control-sm" id="cmbMoneda" name="cmbMoneda">
                             <option <?php echo empty($cmon) ? 'selected ' : ($cmon == 'S' ? 'selected' : '') ?> value="S">Soles</option>
-                            <?php if ($_SESSION['config']['facturardolares'] == 'S') : ?>
+                            <?php $facturardolares = (empty($_SESSION['config']['facturardolares']) ? 'N' : $_SESSION['config']['facturardolares']); ?>
+                            <?php if ($facturardolares == 'S') : ?>
                                 <option <?php echo ($cmon == 'D' ? 'selected' : '') ?> value="D">Dólares</option>
                             <?php endif; ?>
                         </select>
                     </div>
                 </div>
-                <div class="form-group col-3" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-3" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?>>
                     <label for="codigo">Cod Prov:</label>
                     <input type="text" onclick="select()" class="form-control form-control-sm inputright" id="txtcoda1" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['txtcoda1']) ?>" required>
                 </div>
@@ -116,27 +117,27 @@
                     <label for="">Comisión Cred:</label>
                     <input type="text" onkeypress="return isNumber(event);" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm" id="txtcomisionc" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_comc']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">% Precio Mayor:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtporcprecma" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_uti1']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">% Precio Especial:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtporcpreces" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_uti2']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">% Precio Menor:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtporcprecem" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['prod_uti3']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">Precio Mayor:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtprecioma" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['pre1']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">Precio Especial:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtprecioe" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['pre2']) ?>" required>
                 </div>
-                <div class="form-group col-4" <?php echo (($_SESSION['config']['allcamposproductos'] == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
+                <div class="form-group col-4" <?php echo (($allcamposproductos == 'N') ? 'style="display:none"' : '') ?> <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <label for="">Precio Menor:</label>
                     <input type="text" onkeypress="return isNumber(event);" onclick="select()" class="form-control form-control-sm inputright" id="txtpreciome" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['pre3']) ?>" required>
                 </div>
@@ -667,7 +668,8 @@
         if (isNaN(preciod)) {
             $(precio).val("0.00");
         } else {
-            $(precio).val(preciod.toFixed(2));
+            // console.log(round(preciod, 0.1));
+            $(precio).val(round(preciod, 0.1));
         }
     }
 
@@ -824,6 +826,12 @@
         };
         xhr.send();
     }
+
+    function round(value, step) {
+        step || (step = 1.0);
+        var inv = 1.0 / step;
+        return Math.round(value * inv) / inv;
+    }
 </script>
 <script>
     $('#txtdescrip').keypress(function(e) {
@@ -916,10 +924,4 @@
             $("#txtpreciome").click();
         }
     });
-
-    function round(value, step) {
-        step || (step = 1.0);
-        var inv = 1.0 / step;
-        return Math.round(value * inv) / inv;
-    }
 </script>

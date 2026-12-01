@@ -11,6 +11,7 @@
                 <th class="text-end">Precio</th>
                 <th class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>>Marg. Corp.</th>
                 <th class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>>Prec. Corp.</th>
+                <th class="text-end" <?php echo ($proyecto != 'xsys3' ? 'style="display:none;"' : ' ') ?>>Cod. Barras</th>
                 <th class="text-center">Eliminar</th>
                 <th style="display: none;">idep</th>
             </tr>
@@ -19,12 +20,27 @@
             <?php foreach ($listadetapresxproducto as $p) : ?>
                 <tr ondblclick="generarpdfnombreypresentacion('<?php echo $p['pres_desc'] ?>' ,'<?php echo $p['epta_prec'] ?>')">
                     <td><?php echo $p['pres_desc'] ?></td>
-                    <td class="text-end"><input type="text" readonly onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldacantidad(this,event)" style="width: 70px; text-align:right;" class="epta_cant" value="<?php echo $p['epta_cant'] ?>"></td>
-                    <td class="text-end"><input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldacosto(this,event)" style="width: 70px; text-align:right;" class="epta_cost" value="<?php echo $p['epta_cost'] ?>"></td>
-                    <td class="text-end"><input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldamargen(this,event)" style="width: 70px; text-align:right;" class="epta_marg" value="<?php echo $p['epta_marg'] ?>"></td>
-                    <td class="text-end"><input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldaprecio(this,event)" style="width: 70px; text-align:right;" class="epta_prec" value="<?php echo $p['epta_prec'] ?>"></td>
-                    <td class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>><input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldamargencorp(this,event)" style="width: 70px; text-align:right;" class="epta_mcor" value="<?php echo (empty($p['epta_mcor']) ? 0 : $p['epta_mcor']) ?>"></td>
-                    <td class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>><input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldapreciocorp(this,event)" style="width: 70px; text-align:right;" class="epta_pcor" value="<?php echo (empty($p['epta_pcor']) ? 0 : $p['epta_pcor']) ?>"></td>
+                    <td class="text-end">
+                        <input type="text" readonly onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldacantidad(this,event)" style="width: 70px; text-align:right;" class="epta_cant" value="<?php echo $p['epta_cant'] ?>">
+                    </td>
+                    <td class="text-end">
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldacosto(this,event)" style="width: 70px; text-align:right;" class="epta_cost" value="<?php echo $p['epta_cost'] ?>">
+                    </td>
+                    <td class="text-end">
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldamargen(this,event)" style="width: 70px; text-align:right;" class="epta_marg" value="<?php echo $p['epta_marg'] ?>">
+                    </td>
+                    <td class="text-end">
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldaprecio(this,event)" style="width: 70px; text-align:right;" class="epta_prec" value="<?php echo $p['epta_prec'] ?>">
+                    </td>
+                    <td class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>>
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldamargencorp(this,event)" style="width: 70px; text-align:right;" class="epta_mcor" value="<?php echo (empty($p['epta_mcor']) ? 0 : $p['epta_mcor']) ?>">
+                    </td>
+                    <td class="text-end" <?php echo ($proyecto != 'xsys5' ? 'style="display:none;"' : ' ') ?>>
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldapreciocorp(this,event)" style="width: 70px; text-align:right;" class="epta_pcor" value="<?php echo (empty($p['epta_pcor']) ? 0 : $p['epta_pcor']) ?>">
+                    </td>
+                      <td class="text-end" <?php echo ($proyecto != 'xsys3' ? 'style="display:none;"' : ' ') ?>>
+                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" style="width: 70px;" class="epta_coda" value="<?php echo (empty($p['epta_coda']) ? '' : $p['epta_coda']) ?>">
+                    </td>
                     <td class="text-center">
                         <button onclick="eliminardetallepres(<?php echo $p['epta_idep'] ?>)" class="btn btn-danger">
                             <i class="fas fa-trash"></i>

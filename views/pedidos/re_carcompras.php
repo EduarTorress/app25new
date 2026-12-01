@@ -67,7 +67,8 @@ echo $login->render();
                     echo $tpmoneda->render();
                     ?>
                 </div>
-                <div class="col-sm-3" style="<?php echo ($_SESSION['config']['multiigv'] == 'S' ? '' : 'display:none') ?>">
+                <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+                <div class="col-sm-3" style="<?php echo ($multiigv == 'S' ? '' : 'display:none') ?>">
                     <?php
                     $optigvp = isset($datoscliente['optigvp']) ? $datoscliente['optigvp'] : '';
                     $igv = new IGVComponent($optigvp);
@@ -121,7 +122,8 @@ $this->startSection('javascript');
     window.onload = function() {
         $(".tipodocumentos option[value='07']").remove();
         $(".tipodocumentos option[value='08']").remove();
-        <?php if ($_SESSION['config']['facturardolares'] == 'N') : ?>
+        <?php $facturardolares = (empty($_SESSION['config']['facturardolares']) ? 'N' : $_SESSION['config']['facturardolares']); ?>
+        <?php if ($facturardolares == 'N') : ?>
             $(".cmbmoneda option[value='D']").remove();
         <?php endif; ?>
         calcularIGV();

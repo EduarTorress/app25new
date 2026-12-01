@@ -48,7 +48,7 @@
                             $presentaciones = json_decode($item['presentaciones'], true); ?>
                             <select onchange="cambiarpresentacion(this,<?php echo $indice ?>)" class="form-control form-control-sm" name="cmbpresentaciones" id="cmbpresentaciones" onkeypress="entertest(this)">
                                 <?php foreach ($presentaciones as $p) : ?>
-                                    <option value="<?php echo $p['epta_idep'] . '-' . $p['epta_prec'].'-'.$p['epta_cost'] ?>" <?php echo (($p['epta_idep'] == $item['presseleccionada']) ? 'selected' : '') ?>>
+                                    <option value="<?php echo $p['epta_idep'] . '-' . $p['epta_prec'] . '-' . $p['epta_cost'] ?>" <?php echo (($p['epta_idep'] == $item['presseleccionada']) ? 'selected' : '') ?>>
                                         <?php echo trim($p['pres_desc']) . '-' . $p['epta_cant']; ?>
                                     </option>
                                 <?php endforeach;
@@ -194,7 +194,8 @@
     $(document).ready(function() {
         $(".codigo").css("display", "none");
         $(".tigv").css("display", "none");
-        <?php if ($_SESSION['config']['multiigv'] != 'S') : ?>
+        <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+        <?php if ($multiigv != 'S') : ?>
             $(".valorunitario").css("display", "none");
         <?php endif; ?>
         // console.log($("#txtreferencia").val())

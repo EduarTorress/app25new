@@ -53,7 +53,8 @@
             <label class="col-sm-0 col-form-label-sm" for="">Cantidad:</label>
             <input type="number" style="width: 100px;" class="form-control form-control-sm" name="txtcantidad" id="txtcantidad" placeholder="0.00" value="<?php echo $tipo <> 'N' ? $itemcarrito['cantidad'] : 0.00 ?>">
         </div>
-        <div class="mb-3 form-group row" style="<?php echo ($_SESSION['config']['multiigv'] == 'S' ? '' : 'display:none') ?>">
+          <?php $multiigv =  (empty($_SESSION['config']['multiigv']) ? 'N' : $_SESSION['config']['multiigv']); ?>
+        <div class="mb-3 form-group row" style="<?php echo ($multiigv == 'S' ? '' : 'display:none') ?>">
             <label class="col-sm-0 col-form-label col-form-label-sm" for="txtpreciosingv">Precio SGV:</label>
             <input type="number" style="width: 100px;" readonly class="form-control form-control-sm" name="txtpreciosgv" id="txtpreciosgv" placeholder="0.00" value="">
         </div>
