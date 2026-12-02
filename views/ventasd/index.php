@@ -201,7 +201,7 @@ $this->startSection('javascript');
             $('#detalle').html(contenido_tabla);
             $(".codigo").css("display", "none");
             $(".tigv").css("display", "none");
-            <?php if ($_SESSION['config']['multiigv'] != 'S') : ?>
+            <?php if ($multiigv != 'S') : ?>
                 $(".valorunitario").css("display", "none");
             <?php endif; ?>
             // $("#txtfecha").attr("disabled", true)

@@ -98,7 +98,7 @@ class Presentacion extends Modelo
                     break;
                 case 'xsys3':
                     $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg,epta_coda) 
-                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia," . $txtcodigobarraspresentacion . ")";
+                    VALUES (:idart,:idpres,:prec,:cant,:costo,:ganancia,'" . $txtcodigobarraspresentacion . "')";
                     break;
                 default:
                     $sql = "INSERT INTO fe_epta(epta_idar,epta_pres,epta_prec,epta_cant,epta_cost,epta_marg) 
