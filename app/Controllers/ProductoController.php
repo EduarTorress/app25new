@@ -125,6 +125,15 @@ class ProductoController extends Controller
                 }
             }
         }
+        if ($proyecto == 'xsysg') {
+            if (!empty(trim($request->get('txtcodigo')))) {
+                $existcodbarras = $this->producto->verificarsiexistecodigobarras($request->get("txtcodigo"));
+                if ($existcodbarras['estado'] == '1') {
+                    $data = ["errors" => ['Código de barras ya registrado previamente']];
+                    return response()->json($data, 422);
+                }
+            }
+        }
 
         // $validar = new Validator($request->getBody());
         // $validar->rule("required", "txtdescrip");
@@ -284,6 +293,15 @@ class ProductoController extends Controller
                 $exiscodprov = $this->producto->verificarsiexistecodprovactu($request->get("txtcoda1"), $request->get('idart'));
                 if ($exiscodprov['estado'] == '1') {
                     $data = ["errors" => ['Código de Proveedor ya registrado previamente']];
+                    return response()->json($data, 422);
+                }
+            }
+        }
+        if ($proyecto == 'xsysg') {
+            if (!empty(trim($request->get('txtcodigo')))) {
+                $existcodbarras = $this->producto->verificasiexistecodbarrasactu($request->get("txtcodigo"), $request->get('idart'));
+                if ($existcodbarras['estado'] == '1') {
+                    $data = ["errors" => ['Código de barras ya registrado previamente']];
                     return response()->json($data, 422);
                 }
             }

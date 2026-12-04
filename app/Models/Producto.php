@@ -732,6 +732,37 @@ class Producto extends Modelo
         }
         return $data;
     }
+    function verificarsiexistecodigobarras($codbarras)
+    {
+        $sql = "SELECT * FROM fe_art WHERE trim(prod_coda1)=trim(:codbarras) AND prod_acti='A'";
+        $st = $this->prepare($sql);
+        $st->execute([
+            'codbarras' => $codbarras
+        ]);
+        $lista = $st->fetchAll(PDO::FETCH_ASSOC);
+        if (count($lista) > 0) {
+            $data = ['mensaje' => '', 'listado' => $lista, 'estado' => '1'];
+        } else {
+            $data = ['mensaje' => '', 'listado' => [], 'estado' => '0'];
+        }
+        return $data;
+    }
+    function verificasiexistecodbarrasactu($codbarras, $idart)
+    {
+        $sql = "SELECT * FROM fe_art WHERE trim(prod_cod1)=trim(:codbarras) AND prod_acti='A' and idart<>:idart";
+        $st = $this->prepare($sql);
+        $st->execute([
+            'codbarras' => $codbarras,
+            'idart' => $idart
+        ]);
+        $lista = $st->fetchAll(PDO::FETCH_ASSOC);
+        if (count($lista) > 0) {
+            $data = ['mensaje' => '', 'listado' => $lista, 'estado' => '1'];
+        } else {
+            $data = ['mensaje' => '', 'listado' => [], 'estado' => '0'];
+        }
+        return $data;
+    }
     function verificarsiexistecodprovactu($codprov, $idart)
     {
         $sql = "SELECT * FROM fe_art WHERE trim(coda1)=trim(:codprov) AND prod_acti='A' and idart<>:idart";
