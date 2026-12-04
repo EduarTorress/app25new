@@ -523,7 +523,6 @@
         });
     }
 
-
     function grabarCabecera() {}
 
     function obtenerFlete() {
