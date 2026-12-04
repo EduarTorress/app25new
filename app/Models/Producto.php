@@ -734,7 +734,7 @@ class Producto extends Modelo
     }
     function verificarsiexistecodigobarras($codbarras)
     {
-        $sql = "SELECT * FROM fe_art WHERE trim(prod_coda1)=trim(:codbarras) AND prod_acti='A'";
+        $sql = "SELECT * FROM fe_art WHERE trim(prod_cod1)=trim(:codbarras) AND prod_acti='A'";
         $st = $this->prepare($sql);
         $st->execute([
             'codbarras' => $codbarras
