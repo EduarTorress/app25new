@@ -135,19 +135,34 @@ $this->startSection('javascript');
                         ['type', 'text']
                     ])],
                 ],
-                ['Forma', 'form',
+                  ['Forma', 'form',
+                    [new Map([
+                        ['class', ''],
+                        ['width', ''],
+                        ['id', ''],
+                        ['attr', '']
+                    ])],
                     [new Map([
                         ['class', ''],
                         ['width', ''],
                         ['id', ''],
                         ['attr', ''],
+                        ['type', 'text']
+                    ])],
+                ],
+                ['F. Venc.', 'fvto',
+                    [new Map([
+                        ['class', ''],
+                        ['width', ''],
+                        ['id', ''],
+                        ['attr', '']
                     ])],
                     [new Map([
-                        ['class', 'text-center'],
+                        ['class', ''],
                         ['width', ''],
                         ['id', ''],
                         ['attr', ''],
-                        ['type', 'text']
+                        ['type', 'fech']
                     ])],
                 ],
                 ['RUC/DNI', 'nruc',
