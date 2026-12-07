@@ -1,3 +1,10 @@
+<?php
+$cempresa = '';
+$empresa = new \App\View\Components\AlmacenComponent($cempresa);
+
+$seriesconfigurable = empty($_SESSION['config']['seriesconfigurable']) ? 'N' : $_SESSION['config']['seriesconfigurable'];
+$mostrarContabilidad = count(cargarmenucontabilidad()) > 0;
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -15,96 +22,192 @@
     <link rel="stylesheet" href="plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <!-- Theme style -->
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
+     <link rel="stylesheet" href="https://companiasysven.com/css/login.css">
 </head>
 
-<body class="hold-transition login-page" style="background-image: linear-gradient(to left top, #9abbeb, #b1c6f0, #c6d2f5, #d9dffa, #eaecff);">
-    <div class="login-box">
-        <!-- /.login-logo -->
-        <div class="card card-outline card-primary shadow-lg">
-            <div class="card-header text-left">
-                <a class="h1" style="color:#007bff">
-                    <img src="/img/Sysven.png" alt="Logo Sysven" style="width: 40px;">
-                    <b>Sysven</b>
-                </a>
+<body class="login-modern">
+    <div class="login-background">
+        <div class="bg-circle circle-one"></div>
+        <div class="bg-circle circle-two"></div>
+        <div class="bg-circle circle-three"></div>
+    </div>
+    <main class="login-container">
+        <!-- PANEL IZQUIERDO -->
+        <section class="login-brand">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <img src="/img/Sysven.png" alt="SYSVEN">
+                    <span>SYSVEN</span>
+                </div>
+                <div class="brand-description">
+                    <span class="brand-tag">
+                        <i class="fas fa-chart-line"></i>
+                        SISTEMA DE GESTIÓN EMPRESARIAL
+                    </span>
+                    <h1>
+                        Gestiona tu negocio.
+                        <span>Impulsa tu crecimiento.</span>
+                    </h1>
+                    <p>
+                        Administra tus operaciones, controla tus ventas
+                        y toma mejores decisiones desde una sola plataforma.
+                    </p>
+                </div>
+                <div class="brand-illustration">
+                    <div class="illustration-card card-main">
+                        <div class="illustration-header">
+                            <span>Panel de gestión</span>
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                        <div class="illustration-chart">
+                            <div class="chart-bar bar-one"></div>
+                            <div class="chart-bar bar-two"></div>
+                            <div class="chart-bar bar-three"></div>
+                            <div class="chart-bar bar-four"></div>
+                            <div class="chart-bar bar-five"></div>
+                            <div class="chart-bar bar-six"></div>
+                        </div>
+                        <div class="illustration-footer">
+                            <span><i class="fas fa-circle"></i> Operaciones</span>
+                            <span>SYSVEN</span>
+                        </div>
+                    </div>
+                    <div class="floating-icon icon-one">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="floating-icon icon-two">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="floating-icon icon-three">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                </div>
+                <div class="brand-footer">
+                    <i class="fas fa-shield-alt"></i>
+                    Tecnología para una gestión más eficiente.
+                </div>
             </div>
-            <div class="card-body">
-                <p class="login-box-msg">Iniciar sesión</p>
-                <form action="/login" method="post">
-                    <div class="input-group mb-3">
-                        <input value="<?php echo $inputs["usuario"] ?? '' ?>" type="text" class="form-control <?php echo (isset($errores['usuario'])) ? 'is-invalid' : '' ?>" id="usuario" name="usuario" placeholder="Nombre de Usuario" onkeyup="mayusculas(this)" autocomplete="on">
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-user"></span>
-                            </div>
-                        </div>
-                        <?php
-                        if (isset($errores['usuario'])) :
-                        ?>
-                            <div class="invalid-feedback">
-                                <ul>
-                                    <?php foreach ($errores['usuario'] as $valor) : ?>
-                                        <li><?php echo $valor ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        <?php
-                        endif;
-                        ?>
+        </section>
+        <!-- PANEL DERECHO -->
+        <section class="login-form-section">
+            <div class="login-card">
+                <div class="mobile-logo">
+                    <img src="/img/Sysven.png" alt="SYSVEN">
+                    <span>SYSVEN</span>
+                </div>
+                <div class="form-heading">
+                    <div class="welcome-icon">
+                        <i class="fas fa-user-lock"></i>
                     </div>
-                    <div class="input-group mb-3">
-                        <input type="password" id="password" name="password" class="form-control <?php echo (isset($errores['password'])) ? 'is-invalid' : '' ?>" placeholder="Contraseña" autocomplete="on">
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock" type="button" onclick="mostrarContrasena();"></span>
-                            </div>
-                        </div>
-                        <?php
-                        if (isset($errores['password'])) :
-                        ?>
-                            <div class="invalid-feedback">
-                                <ul>
-                                    <?php foreach ($errores['password'] as $valor) : ?>
-                                        <li><?php echo $valor ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        <?php
-                        endif;
-                        ?>
-                    </div>
+                    <h2>¡Bienvenido!</h2>
+                    <p>Ingresa tus credenciales para continuar.</p>
+                </div>
+                <form action="/login" method="post" id="formLogin">
+                    <!-- USUARIO Y CONTRASEÑA -->
                     <div class="row">
-                        <div class="col-12">
-                            <?php
-                            $cempresa = '';
-                            $empresa = new \App\View\Components\AlmacenComponent($cempresa);
-                            echo $empresa->render();
-                            ?>
+                        <!-- USUARIO -->
+                        <div class="col-md-6">
+                            <div class="form-group-modern">
+                                <label for="usuario">Usuario</label>
+                                <div class="modern-input">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input
+                                        value="<?php echo htmlspecialchars($inputs['usuario'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                        type="text"
+                                        class="<?php echo isset($errores['usuario']) ? 'input-error' : ''; ?>"
+                                        id="usuario"
+                                        name="usuario"
+                                        placeholder="Ingresa tu usuario"
+                                        onkeyup="mayusculas(this)"
+                                        autocomplete="username"
+                                        autofocus>
+                                </div>
+                                <?php if (isset($errores['usuario'])): ?>
+                                    <div class="modern-error">
+                                        <?php foreach ($errores['usuario'] as $valor): ?>
+                                            <div>
+                                                <i class="fas fa-exclamation-circle"></i>
+                                                <?php echo $valor; ?>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <!-- CONTRASEÑA -->
+                        <div class="col-md-6">
+                            <div class="form-group-modern">
+                                <label for="password">Contraseña</label>
+                                <div class="modern-input">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        class="<?php echo isset($errores['password']) ? 'input-error' : ''; ?>"
+                                        placeholder="Ingresa tu contraseña"
+                                        autocomplete="current-password">
+                                    <button type="button" class="password-toggle"
+                                        onclick="mostrarContrasena()"
+                                        aria-label="Mostrar u ocultar contraseña">
+                                        <i class="fas fa-eye" id="iconPassword"></i>
+                                    </button>
+                                </div>
+                                <?php if (isset($errores['password'])): ?>
+                                    <div class="modern-error">
+                                        <?php foreach ($errores['password'] as $valor): ?>
+                                            <div>
+                                                <i class="fas fa-exclamation-circle"></i>
+                                                <?php echo $valor; ?>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </div>
-                    <div class="p-2"></div>
-                    <div class="row" <?php echo ((count(cargarmenucontabilidad()) > 0) ? ' ' : 'style="display:none;"') ?>>
-                        <div class="col-12">
-                            <div class="input-group">
-                                <label class="form-control form-control-sm" for="">Tipo de Acceso:</label>
-                                <select class="form-select form-control form-control-sm" id="cmbtipoacceso" name="cmbtipoacceso">
+                    <!-- ALMACÉN -->
+                    <div class="form-group-modern">
+                        <label>
+                            <i class="fas fa-warehouse label-icon"></i>
+                            Seleccione:
+                        </label>
+                        <div class="component-container">
+                            <?php echo $empresa->render(); ?>
+                        </div>
+                    </div>
+                    <!-- TIPO DE ACCESO -->
+                    <?php if ($mostrarContabilidad): ?>
+                        <div class="form-group-modern">
+                            <label for="cmbtipoacceso">
+                                <i class="fas fa-user-shield label-icon"></i>
+                                Tipo de acceso
+                            </label>
+                            <div class="modern-select">
+                                <select id="cmbtipoacceso" name="cmbtipoacceso">
                                     <option value="T">ADMINISTRATIVA</option>
                                     <option value="C">CONTABILIDAD</option>
                                 </select>
+                                <i class="fas fa-chevron-down"></i>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12">
-                            <br>
-                            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
-                        </div>
+                    <?php endif; ?>
+                    <!-- BOTÓN INGRESAR -->
+                    <button type="submit" id="btningresar" class="btn-login">
+                        <span>Ingresar al sistema</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="login-security">
+                        <i class="fas fa-lock"></i>
+                        Acceso seguro a tu plataforma empresarial
                     </div>
                 </form>
             </div>
-            <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
-    </div>
+            <div class="login-copyright">
+                © <?php echo date('Y'); ?> SYSVEN. Todos los derechos reservados.
+            </div>
+        </section>
+    </main>
     <!-- /.login-box -->
     <!-- jQuery -->
     <script src="plugins/jquery/jquery.min.js"></script>
