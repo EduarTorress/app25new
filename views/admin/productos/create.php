@@ -34,12 +34,13 @@
                     echo $tipop->render();
                     ?>
                 </div>
+                  <?php $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']) ?>
                 <div class="form-group col-6">
                     <input style="display:none" type="text" style="width:200%;" class="form-control form-control-sm" id="txtidart" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['idart']) ?>">
                     <label for="nombre">Descripción:</label>
                     <input type="text" onkeyup="mayusculas(this)" placeholder="Ingrese descripción del producto" name="txtdescrip" id="txtdescrip" placeholder="" class="form-control form-control-sm" value='<?php echo (empty($datosProducto) ? '' : $datosProducto['descri']) ?>' required>
                 </div>
-                <div class="form-group col-2">
+                <div class="form-group col-2" <?php echo (($proyecto == 'xsys3') ? 'style="display:none"' : '') ?>>
                     <label for="codigo">Código:</label>
                     <!-- ondblclick="generarimpresionbarras();" -->
                     <input type="text" onclick="select()" class="form-control form-control-sm inputright" id="txtcodigoo" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['codigo']) ?>" required>
@@ -48,7 +49,6 @@
                     <label for="peso">Peso:</label>
                     <input type="text" onclick="select()" class="form-control form-control-sm inputright" placeholder="KG" id="txtpeso" value="<?php echo (empty($datosProducto) ? '' : $datosProducto['peso']) ?>" required>
                 </div>
-                <?php $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']) ?>
                 <div class="form-group col-2" <?php echo (($proyecto == 'xsys5') ? 'style="display:none"' : '') ?>>
                     <?php
                     $idflete = isset($datosProducto['idflete']) ? $datosProducto['idflete'] : '';

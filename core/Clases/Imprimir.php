@@ -1366,13 +1366,9 @@ class Imprimir
         $pdf->cell(100, 5, 'DIRECCION: ' . $this->direccioncliente);
 
         $pdf->ln();
-        if (\substr($this->formadepago, 0, 2) == 'CR') {
-            $pdf->cell(80, 5, 'FORMA DE PAGO: ' . $this->formadepago . ' a ' . $this->dias . ' Dias');
-        } else {
-            $pdf->cell(80, 5, 'FORMA DE PAGO: ' . $this->formadepago);
-        }
+        $pdf->cell(80, 5, 'FORMA DE PAGO: ' . $this->formadepago);
         $pdf->setx(150);
-        $pdf->cell(80, 5, 'FECHA VTO.: ' . $this->fechavto);
+        // $pdf->cell(80, 5, 'FECHA VTO.: ' . $this->fechavto);
         $pdf->ln();
         $pdf->cell(100, 5, 'REFERENCIA: ' . $this->referencia);
         $pdf->setx(120);

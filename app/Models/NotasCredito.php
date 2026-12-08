@@ -45,6 +45,7 @@ class NotasCredito extends Modelo
     public $nalma = 1;
     public $prov = "";
     public $nidprov = 0;
+    public $txtfechavto = "";
 
     function registrar($detalle)
     {
@@ -116,7 +117,7 @@ class NotasCredito extends Modelo
                     "niautoc" => $id,
                     "monto" => '0',
                     "nimpo" => $this->nt,
-                    "fechavto"=>$this->dfechavv
+                    "fechavto" => $this->txtfechavto
                 ]);
                 if ($exINC->errorCode() != '00000') {
                     $pdo->rollBack();

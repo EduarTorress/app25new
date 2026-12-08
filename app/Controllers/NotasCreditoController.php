@@ -55,7 +55,8 @@ class NotasCreditoController extends Controller
         $nc->dfechavv = $request->get("fechvv");
         $nc->nalma = $_SESSION['idalmacen'];
         $nc->nidcodt = $_SESSION['idalmacen'];
-
+        $nc->txtfechavto = $request->get('txtfechavto');
+        
         $rpta = $nc->registrar($detalle);
         if ($rpta['estado'] == "1") {
             return response()->json(['message' => $rpta['mensaje'], 'ndoc' => $rpta['ndoc']], 200);
