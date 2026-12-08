@@ -53,6 +53,7 @@ class NotasCredito extends Modelo
             $pdo = $ncon->conectar();
             $pdo->beginTransaction();
 
+            $motivo = trim(substr($this->cdetalle, 0, 2));
             $correlativo = SerieController::correlativo($_SESSION['nserie'], '07');
             if ($correlativo[0]['estado'] == 0) {
                 $rpta = array('mensaje' => 'No se pudo obtener el correlativo', "estado" => '0');
@@ -75,9 +76,9 @@ class NotasCredito extends Modelo
                 'cndoc' => $this->cndoc,
                 'dfecha' => $this->dfecha,
                 'cdetalle' => $this->cdetalle,
-                'nv' =>  $this->nvalor,
-                'nigv' =>  $this->nigv,
-                'nt' => $this->nt,
+                'nv' => ($motivo != '13' ?   $this->nvalor : 0),
+                'nigv' => ($motivo != '13' ?   $this->nigv : 0),
+                'nt' => ($motivo != '13' ?   $this->nt : 0),
                 'cndo2' => "",
                 'cmon' => $this->cmon,
                 'ndolar' => session()->get("gene_dola"),
@@ -107,6 +108,31 @@ class NotasCredito extends Modelo
 
             $id = $exIDE->fetchColumn();
 
+            if ($motivo == '13') {
+                $sqlINC = "select FUNINGRESANOTASCREDITOventas1(:niautoc,:nidautov,:monto,:nimpo,:fechavto) as id";
+                $exINC = $pdo->prepare($sqlINC);
+                $exINC->execute([
+                    "nidautov" => $this->nidauto,
+                    "niautoc" => $id,
+                    "monto" => '0',
+                    "nimpo" => $this->nt,
+                    "fechavto"=>$this->dfechavv
+                ]);
+                if ($exINC->errorCode() != '00000') {
+                    $pdo->rollBack();
+                    $rpta = array('mensaje' => $exINC->errorInfo() . 'exINC', "ndoc" => "", "estado" => '0');
+                    return $rpta;
+                }
+                if (!Serie::aumentarcorrelativo($idserie, $pdo)) {
+                    $pdo->rollBack();
+                    $rpta = array('mensaje' => "Error al aumentar el correlativo", "ndoc" => "", "estado" => '0');
+                    return $rpta;
+                }
+                $pdo->commit();
+                $rpta = array('mensaje' => "Nota de crédito generada", "ndoc" => $this->cndoc, "estado" => '1');
+                return $rpta;
+            }
+
             $sqlICE = "call ProIngresaDatosLcajaEefectivo11(:dfech,:cndoc,:deta,:n3,:ntotal,'0','S','0',:nidusua,:nidclie,:nidauto,:cform,:cndoc,:ctdoc,1) ";
             $exICE = $pdo->prepare($sqlICE);
             $exICE->execute([
@@ -116,7 +142,7 @@ class NotasCredito extends Modelo
                 'n3' => session()->get("gene_idctat"),
                 'ntotal' => $this->ntotal,
                 'nidusua' => session()->get("usuario_id"),
-                'nidauto' =>$id,
+                'nidauto' => $id,
                 'nidclie' => $this->nidclie,
                 'cform' => $this->cform,
                 'ctdoc' => $this->ctdoc

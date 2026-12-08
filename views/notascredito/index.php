@@ -2,6 +2,7 @@
 
 use App\View\Components\DocumentoComponent;
 use App\View\Components\FechaComponent;
+use App\View\Components\FechavtoComponent;
 use App\View\Components\FormadepagoComponent;
 use App\View\Components\VendedorComponent;
 use App\View\Components\ModalClienteComponent;
@@ -82,6 +83,12 @@ echo $clie->render();
                 <div class="col-sm-3">
                     <div id="motivo" class="input-group mb-3">
                     </div>
+                </div>
+                <div class="col-sm-2">
+                    <?php
+                    $dfechavto = new FechavtoComponent();
+                    echo $dfechavto->render();
+                    ?>
                 </div>
             </div>
         </div>
@@ -193,7 +200,7 @@ $this->startSection('javascript');
         }).then(function(respuesta) {
             const contenido_tabla = respuesta.data;
             $('#detalle').html(contenido_tabla);
-       
+
         }).catch(function(error) {
             toastr.error('Error al cargar el listado' + error.response.data.message, 'Mensaje del sistema')
         });
@@ -226,7 +233,7 @@ $this->startSection('javascript');
             imponoigv = ((impo * 0.18) + impo);
             $("#total").val(imponoigv.toFixed(2));
         }
-      
+
         let impor = document.querySelector("#total").value;
         if (isNaN(impor)) {
             $("#subtotal").val("0.00");
@@ -244,9 +251,12 @@ $this->startSection('javascript');
             toastr.info("Seleccione un Cliente", 'Mensaje del Sistema');
             return false;
         }
-        if (total == 0) {
-            toastr.info("Ingrese Importes Válidos", 'Mensaje del Sistema');
-            return false;
+        motivo = $("#motivo").find("#cmbMotivo option:selected").text()
+        if (motivo.slice(0, 2) != '13') {
+            if (total == 0) {
+                toastr.info("Ingrese Importes Válidos", 'Mensaje del Sistema');
+                return false;
+            }
         }
         if (ctdoc === '01' && ruc.trim() === '') {
             toastr.info("Se necesita que el Cliente tenga RUC para hacer una Factura", 'Mensaje del Sistema');
@@ -326,6 +336,7 @@ $this->startSection('javascript');
                 data.append("subtotal", $("#subtotal").val());
                 data.append("igv", $("#igv").val());
                 data.append("total", $("#total").val());
+                  data.append("txtfechavto", $("#txtfechavto").val());
                 data.append("detalle", JSON.stringify(detalle));
                 axios.post("/notascredito/registrar", data)
                     .then(function(respuesta) {

@@ -26,10 +26,24 @@ class NotasCreditoController extends Controller
         $nc->ctdoc = "07";
         $nc->cform = $request->get("formv");
         $nc->dfecha = $request->get("fechv");
-        $nc->cdetalle = $request->get("cmbMotivo");
-        $nc->nvalor = "-" . $request->get("subtotal");
-        $nc->nigv = "-" . $request->get("igv");
-        $nc->nt =  "-" . $request->get("total");
+        // $nc->cdetalle = $request->get("cmbMotivo");
+        // $nc->nvalor = "-" . $request->get("subtotal");
+        // $nc->nigv = "-" . $request->get("igv");
+        // $nc->nt =  "-" . $request->get("total");
+        if (trim(substr($request->get("cmbMotivo"), 0, 2)) == '13') {
+            $nc->cdetalle = $request->get("cmbMotivo") . '. Fecha de Vencimiento: ' . $request->get('txtfechavto');
+        } else {
+            $nc->cdetalle = $request->get("cmbMotivo");
+        }
+        if ($nc->ctdoc == '07') {
+            $nc->nvalor = "-" . $request->get("subtotal");
+            $nc->nigv = "-" . $request->get("igv");
+            $nc->nt = "-" . $request->get("total");
+        } else {
+            $nc->nvalor =  $request->get("subtotal");
+            $nc->nigv = $request->get("igv");
+            $nc->nt = $request->get("total");
+        }
         $nc->ndocventa = $request->get("ndocventa");
         $nc->cliente = $request->get("razov");
         $nc->nidclie = $request->get("idcliev");
