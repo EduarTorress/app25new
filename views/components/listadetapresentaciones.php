@@ -39,7 +39,7 @@
                         <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" onkeyup="enterceldapreciocorp(this,event)" style="width: 70px; text-align:right;" class="epta_pcor" value="<?php echo (empty($p['epta_pcor']) ? 0 : $p['epta_pcor']) ?>">
                     </td>
                       <td class="text-end" <?php echo ($proyecto != 'xsys3' ? 'style="display:none;"' : ' ') ?>>
-                        <input type="text" onkeypress="return isNumber(event);" onclick="this.select()" style="width: 70px;" class="epta_coda" value="<?php echo (empty($p['epta_coda']) ? '' : $p['epta_coda']) ?>">
+                        <input type="text" style="width: 70px;" class="epta_coda" value="<?php echo (empty($p['epta_coda']) ? '' : $p['epta_coda']) ?>">
                     </td>
                     <td class="text-center">
                         <button onclick="eliminardetallepres(<?php echo $p['epta_idep'] ?>)" class="btn btn-danger">

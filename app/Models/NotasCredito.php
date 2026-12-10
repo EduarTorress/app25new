@@ -494,13 +494,12 @@ class NotasCredito extends Modelo
                 $rpta = array('mensaje' => $exAS->errorInfo() . 'exAS', "ndoc" => "", "estado" => '0');
                 return $rpta;
             }
-            $sqlINC = "select FUNINGRESANOTASCREDITOventas1(:niautoc,:nidautov,:monto,:nimpo) as id";
+            $sqlINC = "select FUNINGRESANOTASCREDITOCOMPRAS(:niautoc,:nidautov,:ideudas) as id";
             $exINC = $pdo->prepare($sqlINC);
             $exINC->execute([
                 "nidautov" => $this->nidauto,
                 "niautoc" => $id,
-                "monto" => '0',
-                "nimpo" => '0'
+                "ideudas" => '0'
             ]);
             if ($exINC->errorCode() != '00000') {
                 $pdo->rollBack();
