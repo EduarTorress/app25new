@@ -27,12 +27,15 @@ class CpeController extends Controller
     }
     function noenviados(Request $request)
     {
-        $app = Application::getInstance();
         $data = json_decode($request->get("datos"), true);
+        $app = application::getInstance();
         $listado = $app->envio->consultarcpexenviar($data);
-        //header('Content-Type:application/json');
-        // return response()->json(['message' => 'Se logró listar correctamente', 'listado' => $listado], 200)
-        return view('cpe/re_cpelista', ['listado' => $listado]);
+        if ($app->empresa == 'necglobal') {
+            return view('cpe/re_cpelista', ['listado' => $listado]);
+        } else {
+            $resumenboletas = $app->envio->boletasynotaspendientesporenviar();
+            return view('cpe/re_cpelistaresumen', ['listado' => $listado, 'resboletas' => $resumenboletas]);
+        }
     }
     function informeventas(Request $request)
     {

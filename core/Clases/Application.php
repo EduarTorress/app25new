@@ -1,6 +1,6 @@
 <?php
 
-namespace Clases;
+namespace Core\Clases;
 date_default_timezone_set('America/Lima');
 class Application
 {

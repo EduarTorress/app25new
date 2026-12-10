@@ -5,6 +5,7 @@ namespace Core\Clases;
 use Core\Clases\apifacturacion;
 use Core\Clases\conexion;
 use Core\Clases\GeneradorXML;
+use Core\Clases\Application;
 use Exception;
 use PDO;
 use PDOException;
@@ -547,19 +548,26 @@ class Envio
         } else {
             $cwhere .= " AND a.tdoc='" . $dataf['cforma'] . "'";
         }
+        $app = application::getInstance();
+        $cwheretdoc = "";
+        if ($app->empresa == 'necglobal') {
+            $cwheretdoc = " AND a.tdoc IN('01','03')";
+        } else {
+            $cwheretdoc = " AND a.tdoc IN('01')";
+        }
         $ncon = new conexion();
         $this->sql = "SELECT idauto,ndoc,fech,razo,mone,valor,igv,impo,a.tdoc,tcom
         FROM fe_rcom AS a 
         JOIN fe_clie AS b ON (a.idcliente=b.idclie)
         WHERE  a.acti<>'I' AND LEFT(rcom_mens,1)<>'0'
-        AND impo<>0 AND a.tdoc IN('01','03') " . $cwhere .
+        AND impo<>0 " . $cwheretdoc  . $cwhere .
             "UNION ALL
         SELECT  a.idauto,a.ndoc,a.fech,b.razo,a.mone,a.valor,a.igv,a.impo,a.tdoc,a.tcom
         FROM fe_rcom AS a JOIN fe_clie AS b ON (a.idcliente=b.idclie)
         INNER JOIN fe_ncven g ON g.ncre_idan=a.idauto 
         INNER JOIN fe_rcom AS w ON w.idauto=g.ncre_idau
         WHERE a.acti<>'I' AND  LEFT(a.rcom_mens,1)<>'0'
-        AND a.impo<>0 AND a.tdoc IN('07','08') " . $cwhere . " ORDER BY fech,ndoc";
+        AND a.tdoc IN('07','08') " . $cwhere . " ORDER BY fech,ndoc";
         $st = $ncon->conectar()->prepare($this->sql);
         $st->execute();
         $query = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -567,7 +575,26 @@ class Envio
     }
     function boletasynotaspendientesporenviar()
     {
-        $this->sql = "select resu_fech,enviados,resumen,resumen-enviados,enviados-resumen,DATEDIFF(CURDATE(),resu_fech) as dias
+        // $this->sql = "select resu_fech,enviados,resumen,resumen-enviados,enviados-resumen,DATEDIFF(CURDATE(),resu_fech) as dias
+        // FROM(SELECT resu_fech,CAST(SUM(enviados) AS DECIMAL(12,2)) AS enviados,CAST(SUM(resumen) AS DECIMAL(12,2))AS resumen FROM(
+        // SELECT resu_fech,CASE tipo WHEN 1 THEN resu_impo ELSE 0 END AS enviados,
+        // CASE tipo WHEN 2 THEN resu_impo ELSE 0 END AS Resumen,resu_mens,tipo FROM (
+        // SELECT resu_fech,resu_impo AS resu_impo,resu_mens,1 AS Tipo FROM fe_resboletas f
+        // WHERE  f.resu_acti='A' AND LEFT(resu_mens,1)='0'
+        // UNION ALL
+        // SELECT fech AS resu_fech,IF(mone='S',impo,impo*dolar) AS resu_impo,' ' AS resu_mens,2 AS Tipo FROM fe_rcom f
+        // WHERE   f.acti='A' AND tdoc='03' AND LEFT(ndoc,1)='B' AND f.idcliente>0
+        // UNION ALL
+        // SELECT f.fech AS resu_fech,IF(f.mone='S',ABS(f.impo),ABS(f.impo*f.dolar)) AS resu_impo,' ' AS resu_mens,2 AS Tipo FROM fe_rcom f
+        // INNER JOIN fe_ncven g ON g.ncre_idan=f.idauto
+        // INNER JOIN fe_rcom AS w ON w.idauto=g.ncre_idau
+        // WHERE f.acti='A' AND f.tdoc IN ('07','08') AND LEFT(f.ndoc,1)='F' AND w.tdoc='03' AND f.idcliente>0 ) AS x)
+        // AS y GROUP BY resu_fech ORDER BY resu_fech) AS zz  WHERE resumen-enviados>=1";
+        // $ncon = new conexion();
+        // $st = $ncon->conectar()->prepare($this->sql);
+        // $st->execute();
+        // return $st;
+        $this->sql = "select resu_fech,enviados,resumen,resumen-enviados as pendientes,enviados-resumen,DATEDIFF(CURDATE(),resu_fech) as dias
         FROM(SELECT resu_fech,CAST(SUM(enviados) AS DECIMAL(12,2)) AS enviados,CAST(SUM(resumen) AS DECIMAL(12,2))AS resumen FROM(
         SELECT resu_fech,CASE tipo WHEN 1 THEN resu_impo ELSE 0 END AS enviados,
         CASE tipo WHEN 2 THEN resu_impo ELSE 0 END AS Resumen,resu_mens,tipo FROM (

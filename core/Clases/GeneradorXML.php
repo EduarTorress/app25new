@@ -5,13 +5,10 @@
 //require_once('clases/xml.php');
 //require_once("clases/envio.php");
 namespace Core\Clases;
-
-use Core\Clases\Conexion;
 use Core\Clases\apifacturacion;
 use Core\Clases\Cletras;
 use Core\Clases\envio;
 use DOMDocument;
-use NumberFormatter;
 
 class GeneradorXML
 {
@@ -438,7 +435,7 @@ class GeneradorXML
             $nro = 0;
             foreach ($stf as $row) {
                 $nro++;
-                $ccuota = "Cuota" . substr("000" . Alltrim(strval($nro)), -3);
+                $ccuota = "Cuota" . substr("000" . trim(strval($nro)), -3);
                 $cuotas[$i] = array(
                     'nrocuota' => $ccuota,
                     'ndoc' => $row['ndoc'],

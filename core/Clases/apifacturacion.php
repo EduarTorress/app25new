@@ -3,7 +3,6 @@
 namespace Core\Clases;
 //use Core\Clases\signa  Clases\signature;
 use Core\Clases\Signature;
-use Core\Clases\conexion;
 use Core\Clases\Envio;
 use Core\Foundation\Application;
 use DOMDocument;
