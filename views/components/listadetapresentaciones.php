@@ -1,6 +1,5 @@
 <div class="table-responsive">
     <?php $proyecto = (empty($_SESSION['config']['proyecto']) ? '' : $_SESSION['config']['proyecto']); ?>
-
     <table id="tblpresentaciones" class="table table-bordered table-hover table-sm small">
         <thead>
             <tr>
