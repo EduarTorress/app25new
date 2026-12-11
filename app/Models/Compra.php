@@ -264,7 +264,7 @@ class Compra extends Modelo
             }
             $id = $st->fetchColumn();
 
-            $total = number_format(CarritoService::totalCompra(), 2, '.', '');
+            $total = $cabecera["impo"];
             $dolar = number_format($cabecera["dolar"], 3, '.', '');
             if ($cabecera["mon"] === 'D') {
                 $acre = $total * $dolar;
@@ -600,7 +600,7 @@ class Compra extends Modelo
                 return false;
             }
 
-            $total = number_format(CarritoService::totalCompra(), 2, '.', '');
+            $total = $cabecera["impo"];
             $dolar = number_format($cabecera["dolar"], 3, '.', '');
             if ($cabecera["mon"] === 'D') {
                 $acre = $total * $dolar;
@@ -613,7 +613,7 @@ class Compra extends Modelo
                 if ($cabecera["tdoc"] != '09') {
                     if ($cabecera['form'] == 'E') {
                         $sqlc = "CALL ProIngresaDatosLcajaEefectivo12(:fech,'',:cdeta,:idcta,'0',:sacreedor,
-                        :cmone,:ndolar,:nidus,'0',:nidauto,:cform,:cdcto,:ctdoc,:nidtda)";
+                                :cmone,:ndolar,:nidus,'0',:nidauto,:cform,:cdcto,:ctdoc,:nidtda)";
                         $queryc = $pdo->prepare($sqlc);
                         $queryc->execute([
                             'fech' => $this->dfecha,
