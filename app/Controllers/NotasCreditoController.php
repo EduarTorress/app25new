@@ -35,7 +35,7 @@ class NotasCreditoController extends Controller
         } else {
             $nc->cdetalle = $request->get("cmbMotivo");
         }
-        if ($nc->ctdoc == '07') {
+        if ($nc->ctdoc == '07' && substr($nc->cdetalle, 0, 2) != '13') {
             $nc->nvalor = "-" . $request->get("subtotal");
             $nc->nigv = "-" . $request->get("igv");
             $nc->nt = "-" . $request->get("total");
@@ -56,7 +56,7 @@ class NotasCreditoController extends Controller
         $nc->nalma = $_SESSION['idalmacen'];
         $nc->nidcodt = $_SESSION['idalmacen'];
         $nc->txtfechavto = $request->get('txtfechavto');
-        
+
         $rpta = $nc->registrar($detalle);
         if ($rpta['estado'] == "1") {
             return response()->json(['message' => $rpta['mensaje'], 'ndoc' => $rpta['ndoc']], 200);
