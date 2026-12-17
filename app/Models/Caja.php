@@ -642,9 +642,9 @@ class Caja extends Modelo
     }
     function buscarcajaparaanular($ndoc)
     {
-        $sql = "SELECT lcaj_ndoc as ndoc,lcaj_fech as fech,if(lcaj_deud>0,'EGRESO','INGRESO') as razo,lcaj_mone as mone,
-        if(lcaj_deud>0,lcaj_deud,lcaj_acre) as importe,lcaj_idca as idauto,'1' as estadoenviado,'CE' as tdoc
-        FROM fe_lcaja WHERE lcaj_ndoc LIKE :lcaj_ndoc and lcaj_fech=CURRENT_DATE() AND lcaj_acti='A' and lcaj_idau=0";
+        $sql = "SELECT lcaj_ndoc AS ndoc,lcaj_fech AS fech,IF(lcaj_deud>0,'INGRESO','EGRESO') AS razo,lcaj_mone AS mone,lcaj_dcto,
+                IF(lcaj_deud>0,lcaj_deud,lcaj_acre) AS importe,lcaj_idca AS idauto,'1' AS estadoenviado,'CE' AS tdoc
+                FROM fe_lcaja WHERE lcaj_ndoc LIKE :lcaj_ndoc AND lcaj_fech=CURRENT_DATE() AND lcaj_acti='A' AND lcaj_idau=0 AND lcaj_dcto=''";
         $query = $this->prepare($sql);
         $query->execute([
             'lcaj_ndoc' => '%' . $ndoc . '%'
