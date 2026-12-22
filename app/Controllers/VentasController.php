@@ -1415,7 +1415,15 @@ class VentasController extends Controller
                 foreach ($_SESSION['carritov'] as $item) {
                     if ($item['activo'] == 'A') {
                         $cantidad = floatval($item['cantequi']) * floatval($item['cantidad']);
-                        if ($cantidad > floatval($item['stock'])) {
+                        $stock = $item['stock'];
+                        $idventa = session()->get('idventa', 0);
+                        if ($idventa > 0) {
+                            $cantidadAnterior = floatval($item['cantequi']) * floatval($item['caant'] ?: 0);
+                            $stockDisponible = $stock + $cantidadAnterior;
+                        } else {
+                            $stockDisponible = $stock;
+                        }
+                        if ($cantidad > floatval($stockDisponible)) {
                             $data = ["errors" => ['El producto ' . $item['descripcion'] . ' solo tiene ' . $item['stock']], "estado" => 0];
                             return $data;
                         }
